@@ -8,10 +8,13 @@ name: tagpr-label
 # See the tagpr-scripts README, "Rebuild the release pull request when its
 # version label changes".
 #
-# pull_request_target runs on main and checks nothing out, so no code from the
-# pull request runs here.
+# pull_request, not pull_request_target: GitHub stops pull_request_target in
+# public repositories by default from 2026-12-02 (the run ends in
+# startup_failure; kan/tagpr-scripts#18). A label added or removed by a person
+# runs without approval even on a release PR made by GITHUB_TOKEN. The shared
+# workflow checks nothing out, so no code from the pull request runs here.
 on:
-  pull_request_target:
+  pull_request:
     types: [labeled, unlabeled]
 
 permissions: {}
@@ -20,7 +23,7 @@ jobs:
   rebuild:
     # The same SHA as tagpr.yml. Move both in the pull request that runs git
     # subtree pull (AGENTS.md, "CI とリリース").
-    uses: kan/tagpr-scripts/.github/workflows/tagpr-label.yml@5798ef5c805057f28d47b7b518c2c1d067f55407
+    uses: kan/tagpr-scripts/.github/workflows/tagpr-label.yml@2d5ed4db80e65c1c1d3ff52b6bb73f9dcc8190e1
     permissions:
       actions: write        # Start tagpr.yml with workflow_dispatch
       pull-requests: write  # Mark the release PR draft
