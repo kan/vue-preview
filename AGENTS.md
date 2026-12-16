@@ -76,7 +76,7 @@ docker compose exec app npx vite --host 0.0.0.0       # 比較用: http://localh
 
 ## テスト
 
-- `tool/test/unit`: Vue に依存しない純粋なロジックのテストです。ファイル名は対象のモジュールに合わせます（`detect-config.test.ts` なら `detect-config.ts`）。
+- `tool/test/unit`: Vue に依存しない純粋なロジックのテストです。ファイル名は対象のモジュールか関数に合わせます（`detect-config.test.ts` なら `detect-config.ts`、`eval-literal.test.ts` なら `compile.ts` の `evalLiteral`）。
 - `tool/test/e2e`: `scripts/e2e.sh` が `fixture-app` のコンポーネントをバイナリで描画し、`out/*.json` を検証します。REPORT.md の各 V の「根拠」にある e2e の確認が、ここのテストです。描き方の違うルート（設定ファイル無し、tsconfig 無し、node_modules 無しの `bare`）も `e2e.sh` が作ります。
 - 挙動を変えたら、`fixture-app` にケースを足し、e2e の期待値を更新してください。エッジケースは `fixture-app/src/components/edge/` に置きます。
 - 見た目の確認は、`out/*.html` と Vite の `compare.html` をブラウザで並べて行います（REPORT V6 を参照）。
@@ -106,7 +106,7 @@ docker compose exec app npx vite --host 0.0.0.0       # 比較用: http://localh
    ```
 
    - 最新の tagpr の run が success であること。失敗した run はリリース PR を draft にします。`release-prepare.mjs` の出力を読み、CHANGELOG を直す PR を main にマージすると作り直されます。
-   - 版（PR のタイトル）が正しいこと。既定は patch で、前回のリリース以降にマージした PR が `enhancement` ラベルを持っていれば minor になります。手で変えるときはリリース PR に `tagpr:minor` / `tagpr:major` のラベルを付けます。`tagpr-label.yml` が作り直すので、その run が success になるのを待ってからマージします。
+   - 版（PR のタイトル）が正しいこと。既定は patch で、前回のリリース以降にマージした PR が `enhancement` ラベルを持っていれば minor になります。手で変えるときはリリース PR に `tagpr:minor` / `tagpr:major` のラベルを付けます。ラベルを変えると、`tagpr-label.yml` がリリース PR を draft にし、リリースのブランチで `tagpr.yml` を `workflow_dispatch` で起動して作り直します。その `tagpr.yml` の run（`gh run list --workflow tagpr.yml --branch <リリース PR の head のブランチ> -L 1`）が success になり、リリース PR が draft でなくなってからマージします。
    - PR のタイトルの版と CHANGELOG の見出しの版が一致し、Files changed が `CHANGELOG.md`（見出しとリンク定義）だけであること。
    - 節を直すときは、リリース PR のブランチではなく main の `## [Unreleased]` を直します（ブランチは作り直すたびに main から作られる）。
    - リリース PR の CI は承認待ち（`action_required`）で止まることがあります（GITHUB_TOKEN が作った PR のため）。そのときは今の head の run を承認します。
