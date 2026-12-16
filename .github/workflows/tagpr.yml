@@ -34,7 +34,7 @@ jobs:
     # the pull request that runs git subtree pull (AGENTS.md, "CI とリリース").
     # actions.lock does not pin a reusable workflow from another repository, and
     # Dependabot is told to leave it alone (dependabot.yml).
-    uses: kan/tagpr-scripts/.github/workflows/tagpr.yml@5798ef5c805057f28d47b7b518c2c1d067f55407
+    uses: kan/tagpr-scripts/.github/workflows/tagpr.yml@2d5ed4db80e65c1c1d3ff52b6bb73f9dcc8190e1
     # The most the shared workflow gets. List all four.
     permissions:
       contents: write       # Push the release branch and the tag
