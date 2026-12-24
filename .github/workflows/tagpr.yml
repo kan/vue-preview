@@ -15,7 +15,8 @@ name: tagpr
 # - When the release PR is merged, the next run tags the merge commit with an
 #   annotated tag and starts release.yml on it with workflow_dispatch (a tag
 #   pushed with GITHUB_TOKEN starts no workflow; workflow_dispatch is exempt).
-#   If the run of the merge was cancelled, a later run re-runs it to make the tag.
+#   A later push does not cancel the run of the merge. Cancelled by hand, it is
+#   not started again: re-run it.
 # - workflow_dispatch rebuilds the release PR. tagpr-label.yml starts it when a
 #   label of the release PR changes (tagpr:minor and the like).
 on:
@@ -34,7 +35,7 @@ jobs:
     # the pull request that runs git subtree pull (AGENTS.md, "CI とリリース").
     # actions.lock does not pin a reusable workflow from another repository, and
     # Dependabot is told to leave it alone (dependabot.yml).
-    uses: kan/tagpr-scripts/.github/workflows/tagpr.yml@2d5ed4db80e65c1c1d3ff52b6bb73f9dcc8190e1
+    uses: kan/tagpr-scripts/.github/workflows/tagpr.yml@1565578aea2e9f1edd6c32292d782e267e46cadf
     # The most the shared workflow gets. List all four.
     permissions:
       contents: write       # Push the release branch and the tag

@@ -23,7 +23,7 @@ jobs:
   rebuild:
     # The same SHA as tagpr.yml. Move both in the pull request that runs git
     # subtree pull (AGENTS.md, "CI とリリース").
-    uses: kan/tagpr-scripts/.github/workflows/tagpr-label.yml@2d5ed4db80e65c1c1d3ff52b6bb73f9dcc8190e1
+    uses: kan/tagpr-scripts/.github/workflows/tagpr-label.yml@1565578aea2e9f1edd6c32292d782e267e46cadf
     permissions:
       actions: write        # Start tagpr.yml with workflow_dispatch
       pull-requests: write  # Mark the release PR draft
